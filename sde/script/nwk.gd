@@ -5,7 +5,7 @@ extends Node
 
 #cfg: nwk
 const PORT     := 5005
-const BIND_ADR := "192.168.0.110" #to bind all adr, use "0.0.0.0"
+const BIND_ADR := "10.0.0.27" #"192.168.0.110" #to bind all adr, use "0.0.0.0"
 
 #nwk
 var udp := PacketPeerUDP.new()
@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 #run
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	while udp.get_available_packet_count() > 0:
 		var msg         := udp.get_packet().get_string_from_utf8()
 		var sender_ip   := udp.get_packet_ip()

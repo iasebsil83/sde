@@ -5,24 +5,24 @@ extends Camera3D
 # -------- GBL DCL --------
 
 #cfg: movements & rotation
-const MOVE_SPEED   = 0.1
-const ROTATE_SPEED = 0.01
-const ROTATE_X_MIN = deg_to_rad(-30)
-const ROTATE_X_MAX = deg_to_rad( 30)
+const MOVE_SPEED   := 10.0
+const ROTATE_SPEED := 0.01
+const ROTATE_X_MIN := deg_to_rad(-30)
+const ROTATE_X_MAX := deg_to_rad( 30)
 
 #inputs
-var head_rotateX = 0.0
-var head_rotateY = 0.0
-var hand_rotateX = 0.0
-var hand_rotateY = 0.0
-var hand_select  = false
-var hand_zoomOut = false
-var hand_scroll  = 0.0
-var moveX        = 0.0
-var moveZ        = 0.0
+@onready var head_rotateX := 0.0
+@onready var head_rotateY := 0.0
+@onready var hand_rotateX := 0.0
+@onready var hand_rotateY := 0.0
+@onready var hand_select  := false
+@onready var hand_zoomOut := false
+@onready var hand_scroll  := 0.0
+@onready var moveX        := 0.0
+@onready var moveZ        := 0.0
 
 #criteria for keeping alive
-var framesSinceLastUpdate = 0
+@onready var framesSinceLastUpdate = 0
 
 
 

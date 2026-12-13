@@ -27,11 +27,11 @@ func _ready() -> void:
 
 
 #run
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 
 	#standby
 	if focus == FOCUS__STANDBY:
-
+	
 		#user 0 select => get back to scene
 		if Input.is_action_just_pressed("user0__hand_select"):
 			focus            = FOCUS__IN_SCENE
