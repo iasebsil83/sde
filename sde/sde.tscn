@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cjdrt8na23ov3"]
+
+[ext_resource type="Script" uid="uid://uyryhvrepgjj" path="res://sde/script/users.gd" id="1_krfcl"]
+[ext_resource type="Script" uid="uid://y4rmehnct0v1" path="res://sde/script/focus.gd" id="1_mls3m"]
+[ext_resource type="Script" uid="uid://bgxf8bxmda15s" path="res://sde/script/user.gd" id="1_r31fy"]
+[ext_resource type="Script" uid="uid://dsyvq0nfjfhul" path="res://sde/script/nwk.gd" id="2_e1yn1"]
+[ext_resource type="Material" uid="uid://nqp7thv5jt1m" path="res://sde/material/user.tres" id="5_q7ife"]
+
+[sub_resource type="Environment" id="Environment_h5kpc"]
+background_mode = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b0ufq"]
+size = Vector2(8, 8)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jxj53"]
+data = PackedVector3Array(2, 0, 2, -2, 0, 2, 2, 0, -2, -2, 0, 2, -2, 0, -2, 2, 0, -2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r31fy"]
+size = Vector3(0.2, 0.6, 0.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rxv41"]
+size = Vector2(1, 0.8)
+
+[node name="sde" type="Node3D" unique_id=81732425]
+script = ExtResource("1_mls3m")
+
+[node name="nwk" type="Node" parent="." unique_id=216514400]
+script = ExtResource("2_e1yn1")
+
+[node name="worldEnv" type="WorldEnvironment" parent="." unique_id=1637565914]
+environment = SubResource("Environment_h5kpc")
+
+[node name="ground" type="MeshInstance3D" parent="." unique_id=1815592240]
+mesh = SubResource("PlaneMesh_b0ufq")
+
+[node name="static-body" type="StaticBody3D" parent="ground" unique_id=814508615]
+
+[node name="collision-shape" type="CollisionShape3D" parent="ground/static-body" unique_id=311458780]
+shape = SubResource("ConcavePolygonShape3D_jxj53")
+
+[node name="users" type="Node" parent="." unique_id=1274169626]
+script = ExtResource("1_krfcl")
+
+[node name="user0" type="Camera3D" parent="users" unique_id=1657898076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64093435, 0.8857465)
+script = ExtResource("1_r31fy")
+
+[node name="mesh" type="MeshInstance3D" parent="users/user0" unique_id=859112034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31114525, 0.060059488)
+material_override = ExtResource("5_q7ife")
+mesh = SubResource("BoxMesh_r31fy")
+
+[node name="panels" type="Node" parent="." unique_id=486083737]
+
+[node name="panel0" type="MeshInstance3D" parent="panels" unique_id=1865712976]
+transform = Transform3D(0.8356757, -0.54922324, 2.400731e-08, 0, -4.371139e-08, -1, 0.54922324, 0.8356757, -3.6528547e-08, 1.3829463, 1, -0.56823707)
+mesh = SubResource("PlaneMesh_rxv41")
+
+[node name="counterLight" type="DirectionalLight3D" parent="." unique_id=1414453564]
+transform = Transform3D(-0.8660254, 0.25000003, 0.43301275, 0, 0.8660254, -0.5, -0.50000006, -0.4330127, -0.75, 2, -4, -3)
+
+[node name="light" type="DirectionalLight3D" parent="." unique_id=1233353827]
+transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.4330127, 0.75, -2, 4, 3)

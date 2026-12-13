@@ -1,0 +1,7 @@
+[gd_resource type="Environment" format=3 uid="uid://csw7bv4hdtce"]
+
+[ext_resource type="Sky" uid="uid://14dpvqrhjq1w" path="res://craftycube/material/dimension/overworld_sky.tres" id="1_dfsid"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_dfsid")

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qxq863tjs3vp"]
+
+[ext_resource type="Texture2D" uid="uid://cpw5u4xky6cwd" path="res://craftycube/texture/block/grass_side.png" id="1_cgjvm"]
+
+[resource]
+albedo_texture = ExtResource("1_cgjvm")

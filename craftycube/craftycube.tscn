@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://g0ttet4mie03"]
+
+[ext_resource type="Script" uid="uid://bvgybxwmc5mqw" path="res://craftycube/script/world.gd" id="1_0malo"]
+[ext_resource type="Environment" uid="uid://csw7bv4hdtce" path="res://craftycube/material/dimension/overworld.tres" id="2_qixu2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3xwea"]
+size = Vector3(0.7, 2, 0.4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0malo"]
+points = PackedVector3Array(0.3642857, 1.0158731, 0.22852795, -0.33986226, -0.9434954, -0.19999999, -0.36587298, -1.0158731, 0.22852795, 0.3642857, -1.0158731, 0.22852795, -0.36587298, 1.0158731, 0.22852795, 0.338275, 0.9434954, -0.19999999, 0.338275, -0.9434954, -0.19999999, -0.33986226, 0.9434954, -0.19999999)
+
+[node name="craftycube" type="Node3D" unique_id=1289714672]
+script = ExtResource("1_0malo")
+
+[node name="player" type="Camera3D" parent="." unique_id=631927419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="player" unique_id=1433174846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="mesh" type="MeshInstance3D" parent="player/RigidBody3D" unique_id=965771516]
+mesh = SubResource("BoxMesh_3xwea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/RigidBody3D" unique_id=199094317]
+shape = SubResource("ConvexPolygonShape3D_0malo")
+
+[node name="blocks" type="Node" parent="." unique_id=662713894]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2006498480]
+environment = ExtResource("2_qixu2")

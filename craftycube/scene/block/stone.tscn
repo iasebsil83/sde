@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bs66fqcrhwgmd"]
+
+[ext_resource type="Material" uid="uid://qtc5oek21gna" path="res://craftycube/material/block/stone.tres" id="1_0pkg5"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u17ye"]
+material = ExtResource("1_0pkg5")
+
+[node name="stone" type="Node" unique_id=1843330678]
+
+[node name="front" type="MeshInstance3D" parent="." unique_id=1033211777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="back" type="MeshInstance3D" parent="." unique_id=121417307]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.5)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="left" type="MeshInstance3D" parent="." unique_id=1588366107]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 0)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="right" type="MeshInstance3D" parent="." unique_id=1837903667]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 0, 0)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="top" type="MeshInstance3D" parent="." unique_id=1119000990]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="bottom" type="MeshInstance3D" parent="." unique_id=423835390]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0)
+mesh = SubResource("QuadMesh_u17ye")
