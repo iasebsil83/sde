@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://0nm3d8tl3d55"]
+
+[ext_resource type="Texture2D" uid="uid://1tsvmtw4qyo5" path="res://gui/texture/frame_filled.png" id="1_lp4n7"]
+[ext_resource type="Texture2D" uid="uid://b8upntqmlpu4v" path="res://gui/texture/frame_empty.png" id="2_0l1nk"]
+[ext_resource type="Texture2D" uid="uid://6fg8ody1ling" path="res://gui/texture/pin_gray.png" id="3_1myqf"]
+[ext_resource type="Texture2D" uid="uid://cfdk223450xl3" path="res://gui/texture/red-cross.png" id="4_okfc5"]
+
+[node name="GUI" type="Control" unique_id=101867215]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="main" type="MarginContainer" parent="." unique_id=1832339058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="entries" type="VBoxContainer" parent="main" unique_id=832511873]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="title" type="HBoxContainer" parent="main/entries" unique_id=1591112672]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="name" type="MarginContainer" parent="main/entries/title" unique_id=1197724313]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="main/entries/title/name" unique_id=2027732662]
+custom_minimum_size = Vector2(1000, 100)
+layout_mode = 2
+texture = ExtResource("1_lp4n7")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="main/entries/title/name/bg" unique_id=456967643]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "Name"
+horizontal_alignment = 1
+
+[node name="status" type="MarginContainer" parent="main/entries/title" unique_id=1368002772]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="main/entries/title/status" unique_id=1018953411]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture = ExtResource("1_lp4n7")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="main/entries/title/status/bg" unique_id=227731548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "status"
+horizontal_alignment = 1
+
+[node name="pined" type="MarginContainer" parent="main/entries/title" unique_id=1487576252]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="spacing" type="Control" parent="main/entries/title/pined" unique_id=1601246112]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="close" type="MarginContainer" parent="main/entries/title" unique_id=1529552286]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="spacing" type="Control" parent="main/entries/title/close" unique_id=1248008078]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="entry" type="HBoxContainer" parent="main/entries" unique_id=1259511324]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="name" type="MarginContainer" parent="main/entries/entry" unique_id=387514083]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="main/entries/entry/name" unique_id=667587357]
+custom_minimum_size = Vector2(1000, 100)
+layout_mode = 2
+texture = ExtResource("2_0l1nk")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="main/entries/entry/name/bg" unique_id=1849721557]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "app-name"
+
+[node name="status" type="MarginContainer" parent="main/entries/entry" unique_id=1431044682]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="main/entries/entry/status" unique_id=1174472608]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture = ExtResource("2_0l1nk")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="main/entries/entry/status/bg" unique_id=1408577400]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "running"
+horizontal_alignment = 1
+
+[node name="pined" type="MarginContainer" parent="main/entries/entry" unique_id=1545766405]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="btn" type="Button" parent="main/entries/entry/pined" unique_id=1245450239]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("3_1myqf")
+
+[node name="close" type="MarginContainer" parent="main/entries/entry" unique_id=1622148797]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="btn" type="Button" parent="main/entries/entry/close" unique_id=463935864]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("4_okfc5")

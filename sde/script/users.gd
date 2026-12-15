@@ -42,9 +42,12 @@ func _process(_delta: float) -> void:
 	var user0_hand_scroll := Input.get_axis("user0__hand_scrollUp", "user0__hand_scrollDown")
 	if user0_hand_scroll != 0.0:
 		$user0.hand_scroll = user0_hand_scroll
-	if Input.is_action_pressed("user0__hand_select"):
+	var user0_hand_rayExtend := Input.get_axis("user0__hand_rayExtend_minus", "user0__hand_rayExtend_plus")
+	if user0_hand_rayExtend != 0.0:
+		$user0.hand_rayExtend = user0_hand_rayExtend
+	if Input.is_action_just_pressed("user0__hand_select"):
 		$user0.hand_select = true
-	if Input.is_action_pressed("user0__hand_zoomOut"):
+	if Input.is_action_just_pressed("user0__hand_zoomOut"):
 		$user0.hand_zoomOut = true
 
 	#keep track of users in scene
@@ -59,7 +62,7 @@ func _process(_delta: float) -> void:
 		#user presence timeout, counting frames since last update
 		user.framesSinceLastUpdate += 1
 		if user.framesSinceLastUpdate > FRAMES_SINCE_LAST_UPDATE__ASK:
-			get_node("sde/nwk").askForUserUpdate(u)
+			get_tree().root.get_node("nwk").askForUserUpdate(u)
 		elif user.framesSinceLastUpdate > FRAMES_SINCE_LAST_UPDATE__DISCONNECT:
 			user.queue_free()
 

@@ -42,7 +42,7 @@ func spawnPanel(pos:Vector3, rot:Vector3, scene:PackedScene):
 	mesh.size = Vector2(PANEL__WIDTH_DFL, PANEL__HEIGHT_DFL)
 	quad.mesh = mesh
 	quad.global_position = pos
-	quad.rotation = rot
+	quad.rotation        = rot
 
 	var mat := StandardMaterial3D.new()
 	mat.albedo_texture = panel.get_texture()

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dh03oproaql60"]
+
+[ext_resource type="Script" uid="uid://bgxf8bxmda15s" path="res://sde/script/user.gd" id="1_3bfm8"]
+[ext_resource type="Material" uid="uid://nqp7thv5jt1m" path="res://sde/material/user.tres" id="2_nf1lg"]
+[ext_resource type="AudioStream" uid="uid://3rikjcvd7272" path="res://sde/audio/user/handSelect.wav" id="3_2cy86"]
+[ext_resource type="AudioStream" uid="uid://dt28ul1qobss" path="res://sde/audio/user/handZoomOut.wav" id="4_ls5cm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r31fy"]
+size = Vector3(0.2, 0.6, 0.2)
+
+[node name="user0" type="Camera3D" unique_id=183642884]
+script = ExtResource("1_3bfm8")
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=1604631810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31114525, 0.060059488)
+material_override = ExtResource("2_nf1lg")
+mesh = SubResource("BoxMesh_r31fy")
+
+[node name="sound" type="Node" parent="." unique_id=1252712741]
+
+[node name="handSelect" type="AudioStreamPlayer3D" parent="sound" unique_id=1441503945]
+stream = ExtResource("3_2cy86")
+
+[node name="handZoomOut" type="AudioStreamPlayer3D" parent="sound" unique_id=262924152]
+stream = ExtResource("4_ls5cm")

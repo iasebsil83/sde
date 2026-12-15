@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://2cj2p2kwu25r"]
+
+[ext_resource type="Texture2D" uid="uid://b8upntqmlpu4v" path="res://gui/texture/frame_empty.png" id="1_epwse"]
+
+[node name="entry" type="HBoxContainer" unique_id=1084953720]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="name" type="MarginContainer" parent="." unique_id=713339192]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="name" unique_id=954249778]
+custom_minimum_size = Vector2(1144, 100)
+layout_mode = 2
+texture = ExtResource("1_epwse")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="name/bg" unique_id=2144620134]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "app-name"

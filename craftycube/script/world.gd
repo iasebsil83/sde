@@ -57,8 +57,8 @@ func setBlock(pos:Vector3, blockID:int, onlyOnAir=true) -> bool:
 
 	#set new block
 	var newBlock:Node3D = BLOCKS[blockID].instantiate()
-	newBlock.position = pos
-	newBlock.name     = "%d_%d_%d" % [pos.x, pos.y, pos.z]
+	newBlock.position   = pos
+	newBlock.name       = "%d_%d_%d" % [pos.x, pos.y, pos.z]
 	$blocks.add_child(newBlock)
 	return true
 
