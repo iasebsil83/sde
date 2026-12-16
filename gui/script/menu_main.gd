@@ -28,7 +28,7 @@ func updateEntries():
 
 	#reset entries
 	entries = []
-	for p in get_tree().root.get_node("panels").get_children():
+	for p in get_tree().root.get_node("sde/panels").get_children():
 		entries.append(p)
 
 		#instantiate line as well
@@ -51,5 +51,5 @@ func _ready() -> void:
 
 
 #run
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

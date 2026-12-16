@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://uyryhvrepgjj" path="res://sde/script/users.gd" id="1_krfcl"]
 [ext_resource type="Script" uid="uid://y4rmehnct0v1" path="res://sde/script/focus.gd" id="1_mls3m"]
 [ext_resource type="Script" uid="uid://dsyvq0nfjfhul" path="res://sde/script/nwk.gd" id="2_e1yn1"]
+[ext_resource type="Script" uid="uid://dc4u4vtly5bpo" path="res://sde/script/xr.gd" id="2_wha52"]
+[ext_resource type="Material" uid="uid://d4iare2kyblcc" path="res://sde/material/ground.tres" id="3_u17ye"]
 [ext_resource type="PackedScene" uid="uid://dh03oproaql60" path="res://sde/scene/user.tscn" id="5_u17ye"]
 [ext_resource type="Script" uid="uid://bpxrvgl8ikms2" path="res://sde/script/panels.gd" id="6_u17ye"]
 
@@ -10,6 +12,7 @@
 background_mode = 1
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_b0ufq"]
+material = ExtResource("3_u17ye")
 size = Vector2(8, 8)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jxj53"]
@@ -25,6 +28,7 @@ script = ExtResource("2_e1yn1")
 environment = SubResource("Environment_h5kpc")
 
 [node name="ground" type="MeshInstance3D" parent="." unique_id=1815592240]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 mesh = SubResource("PlaneMesh_b0ufq")
 
 [node name="static-body" type="StaticBody3D" parent="ground" unique_id=814508615]
@@ -36,13 +40,25 @@ shape = SubResource("ConcavePolygonShape3D_jxj53")
 script = ExtResource("1_krfcl")
 
 [node name="user0" parent="users" unique_id=183642884 instance=ExtResource("5_u17ye")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64093435, 0.8857465)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7321767, 0.8857465)
 
-[node name="panels" type="Node3D" parent="." unique_id=1342185007]
+[node name="XROrigin3D" type="XROrigin3D" parent="users/user0" unique_id=123880906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.032176614, 0.11425352)
+script = ExtResource("2_wha52")
+
+[node name="XRCamera" type="XRCamera3D" parent="users/user0/XROrigin3D" unique_id=1937597657]
+
+[node name="hand_left" type="XRController3D" parent="users/user0/XROrigin3D" unique_id=1055709253]
+tracker = &"left_hand"
+
+[node name="hand_right" type="XRController3D" parent="users/user0/XROrigin3D" unique_id=312619024]
+tracker = &"right_hand"
+
+[node name="fixedPanels" type="Node3D" parent="." unique_id=1342185007]
 script = ExtResource("6_u17ye")
 
-[node name="counterLight" type="DirectionalLight3D" parent="." unique_id=1414453564]
-transform = Transform3D(-0.8660254, 0.25000003, 0.43301275, 0, 0.8660254, -0.5, -0.50000006, -0.4330127, -0.75, 2, -4, -3)
+[node name="counterLight" type="DirectionalLight3D" parent="." unique_id=935106290]
+transform = Transform3D(-0.8660254, -0.25000003, 0.43301275, 0, 0.8660254, 0.5, -0.50000006, 0.4330127, -0.75, 2, 5.725066, -3)
 
 [node name="light" type="DirectionalLight3D" parent="." unique_id=1233353827]
 transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.4330127, 0.75, -2, 4, 3)

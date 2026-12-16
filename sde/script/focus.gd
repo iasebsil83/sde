@@ -9,7 +9,7 @@ const FOCUS__IN_SCENE = 0
 const FOCUS__STANDBY  = 1
 
 #cur focus state
-@onready var focus = FOCUS__IN_SCENE
+@onready var focus = FOCUS__STANDBY
 
 
 
@@ -20,9 +20,7 @@ const FOCUS__STANDBY  = 1
 
 #ini
 func _ready() -> void:
-
-	#hide & capture mouse
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 
@@ -33,7 +31,7 @@ func _process(_delta: float) -> void:
 	if focus == FOCUS__STANDBY:
 	
 		#user 0 select => get back to scene
-		if Input.is_action_just_pressed("user0__hand_select"):
+		if Input.is_action_just_pressed("user0_hand_select"):
 			focus            = FOCUS__IN_SCENE
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
