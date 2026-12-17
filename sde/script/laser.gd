@@ -5,10 +5,16 @@ extends Node3D
 
 #laser thickness
 const MESH_THICKNESS := 0.01
-const MESH_MAT       := preload("res://sde/material/laser.tres")
+
+#colors
+const MAT_RED:StandardMaterial3D   = preload("res://sde/material/laser_red.tres")
+const MAT_GREEN:StandardMaterial3D = preload("res://sde/material/laser_green.tres")
+const MAT_BLUE:StandardMaterial3D  = preload("res://sde/material/laser_blue.tres")
 
 #attr
-@onready var length := 5
+@onready var mat:StandardMaterial3D
+@onready var length := 5.0
+var updateMesh_lock := false
 
 
 
@@ -19,20 +25,26 @@ const MESH_MAT       := preload("res://sde/material/laser.tres")
   
 #create new rendering
 func updateMesh():
-	var prevMesh:MeshInstance3D = get_node_or_null("mesh")
-	if prevMesh != null: prevMesh.queue_free()
+	if updateMesh_lock:
+		return
+	updateMesh_lock = true
+
+	#clear prev mesh
+	for c in get_children(): c.queue_free()
 
 	#create new mesh
 	var mesh := MeshInstance3D.new()
-	mesh.name = "mesh"
 	mesh.mesh = BoxMesh.new()
 	mesh.mesh.size = Vector3(MESH_THICKNESS, MESH_THICKNESS, length)
-	mesh.mesh.surface_set_material(0, MESH_MAT)
+	mesh.mesh.surface_set_material(0, mat)
 	add_child(mesh)
 
 	#set pos & rot
-	$mesh.position = Vector3(0, 0, length/2)
+	mesh.name         = "mesh"
+	var parent:Node3D = get_parent()
+	$mesh.position = Vector3(0, 0, -length/2)
 	$mesh.rotation = Vector3(0, 0, 0)
+	updateMesh_lock = false
 
 
 
@@ -43,7 +55,15 @@ func updateMesh():
 
 #ini
 func _ready() -> void:
-	pass
+	var path := String(get_path())
+	print(path)
+	if path.ends_with("handR/ray"):
+		mat = MAT_GREEN
+	elif path.ends_with("handL/ray"):
+		mat = MAT_RED
+	else:
+		mat = MAT_BLUE
+
 
 
 #run

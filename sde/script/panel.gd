@@ -24,7 +24,7 @@ func subScene_getSize(subScene:Node) -> Vector2:
 	print("[WARN ] Unknown subscene kind " + str(subScene))
 	return Vector2(0,0)
 
-func setSubScene(subScene:Node, world3D = false):
+func setSubScene(subScene:Node, transparent = true, world3D = false):
 
 	#reset current subViewport
 	var subViewport:SubViewport = get_node("subViewport")
@@ -32,7 +32,8 @@ func setSubScene(subScene:Node, world3D = false):
 
 	#attach subScene to it
 	subViewport.add_child(subScene)
-	subViewport.size = subScene_getSize(subScene)
+	subViewport.size           = subScene_getSize(subScene)
+	subViewport.transparent_bg = transparent
 
 	#specific settings for 3D subScene
 	if world3D:

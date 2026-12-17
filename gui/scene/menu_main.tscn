@@ -23,6 +23,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorRect" type="ColorRect" parent="main" unique_id=1388856481]
+visible = false
+layout_mode = 2
+
 [node name="entries" type="VBoxContainer" parent="main" unique_id=832511873]
 layout_mode = 2
 size_flags_horizontal = 4

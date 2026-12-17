@@ -13,9 +13,9 @@ const FRAMES_SINCE_LAST_UPDATE__DISCONNECT = 600 # 10s @ 60 fps
 #user0 input: ctrl mode
 const USER0__CTRL_MODE__BODY   := 0
 const USER0__CTRL_MODE__HAND   := 1
-const USER0__CTRL_MODE__RAY    := 3
-const USER0__CTRL_MODE__SCROLL := 4
-const USER0__CTRL_MODE__MAX    := 4
+const USER0__CTRL_MODE__RAY    := 2
+const USER0__CTRL_MODE__SCROLL := 3
+const USER0__CTRL_MODE__MAX    := 3
 @onready var user0_ctrlMode    := USER0__CTRL_MODE__BODY
 @onready var user0_tgtHand:MeshInstance3D
 
@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 	#user0 input: change ctrl mode
 	if Input.is_action_just_pressed("user0_switchCtrlMode"):
 		user0_ctrlMode += 1
-		if user0_ctrlMode >= USER0__CTRL_MODE__MAX:
+		if user0_ctrlMode > USER0__CTRL_MODE__MAX:
 			user0_ctrlMode = 0
 		$user0/helperPanel/subViewport/GUI/indicators/tgt/ctrlMode/icon/tex.texture = TEX__CTRL_MODE[user0_ctrlMode]
 
@@ -98,13 +98,12 @@ func _process(_delta: float) -> void:
 
 		#ray extend
 		USER0__CTRL_MODE__RAY:
-			print("[DEBUG] sending ray extension input %f to USER0" % user0_directionY)
-			if user0_directionY != 0.0: user0_tgtHand.rayExtend = user0_directionY
+			if user0_directionZ != 0.0:
+				user0_tgtHand.rayExtend = user0_directionZ
 
 		#scroll
 		USER0__CTRL_MODE__SCROLL:
-			print("[DEBUG] sending scroll input %f to USER0" % user0_directionY)
-			if user0_directionY != 0.0: user0_tgtHand.scroll = user0_directionY
+			if user0_directionZ != 0.0: user0_tgtHand.scroll = user0_directionZ
 
 	#user0 input: select & ask menu
 	if Input.is_action_just_pressed("user0_hand_select"):  user0_tgtHand.select = true

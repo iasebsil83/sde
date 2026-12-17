@@ -11,7 +11,7 @@ const ROTATE_X_MIN := deg_to_rad(-60)
 const ROTATE_X_MAX := deg_to_rad( 60)
 
 #cfg: main menu
-const MAIN_MENU__SPAWN_DISTANCE := 1.2
+const MAIN_MENU__SPAWN_DISTANCE := 2.9
 
 #menus
 const MENU_GUI__MAIN      := preload("res://gui/scene/menu_main.tscn")

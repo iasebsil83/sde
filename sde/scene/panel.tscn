@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqugbai2lawqd" path="res://sde/script/panel.gd" id="1_8bjhp"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_5tymn"]
-size = Vector2(2, 1)
+size = Vector2(4, 2)
 
 [node name="worldGUI" type="MeshInstance3D" unique_id=466113512]
 mesh = SubResource("QuadMesh_5tymn")
