@@ -38,7 +38,7 @@ const RAY__EXTEND_RATIO :=  0.5
 
 #world interactions
 func interactWithWorld():
-	print("hand " + str(get_path()) + " interacting with world")
+	print("[DEBUG] hand " + str(get_path()) + " interacting with world")
 	pass
 
 	#inside a scene: get out
@@ -96,7 +96,7 @@ func customProcess(user, delta):
 	if select:
 		select = false
 		user.get_node("sound/hand_select").play()
-		print("hand " + str(get_path()) + " select")
+		print("[DEBUG] hand " + str(get_path()) + " select")
 
 		#depending on cur menu
 		match user.menu_id:
@@ -113,7 +113,7 @@ func customProcess(user, delta):
 	if askMenu:
 		askMenu = false
 		user.get_node("sound/hand_askMenu").play()
-		print("hand " + str(get_path()) + " ask menu")
+		print("[DEBUG] hand " + str(get_path()) + " ask menu")
 
 		#depending on cur menu
 		match user.menu_id:
@@ -130,7 +130,7 @@ func customProcess(user, delta):
 
 	#input: scroll
 	if scroll != 0.0:
-		print("hand " + str(get_path()) + " scrolled")
+		print("[DEBUG] hand " + str(get_path()) + " scrolled")
 
 		#get scroll limit
 		var maxEntryIdx := -1
@@ -149,18 +149,18 @@ func customProcess(user, delta):
 		elif maxEntryIdx != -1:
 			if user.menu_selection > maxEntryIdx:
 				user.menu_selection = maxEntryIdx
-		print("menu_selection - scroll update: %d" % user.menu_selection)
+		print("[DEBUG] menu_selection - scroll update: %d" % user.menu_selection)
 		scroll = 0.0
 
 
 
 	#input: ray extend
 	if rayExtend != 0.0:
-		print("hand " + str(get_path()) + " extended ray")
+		print("[DEBUG] hand " + str(get_path()) + " extended ray")
 		var ray_newLen:float = $ray.length + (rayExtend * RAY__EXTEND_RATIO)
 		if   ray_newLen < RAY__LEN_MIN: ray_newLen = RAY__LEN_MIN
 		elif ray_newLen > RAY__LEN_MAX: ray_newLen = RAY__LEN_MAX
-		print("ray len update: %f" % ray_newLen)
+		print("[DEBUG] ray len update: %f" % ray_newLen)
 		$ray.updateMesh()
 		rayExtend = 0.0
 

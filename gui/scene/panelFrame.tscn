@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://cbhwvqufffki6"]
 
-[ext_resource type="Script" uid="uid://bqugbai2lawqd" path="res://sde/script/panel.gd" id="1_tjl5p"]
-[ext_resource type="Texture2D" uid="uid://1tsvmtw4qyo5" path="res://gui/texture/frame_filled.png" id="2_ht7ca"]
-[ext_resource type="Texture2D" uid="uid://6fg8ody1ling" path="res://gui/texture/pin_gray.png" id="3_ypulg"]
+[ext_resource type="Texture2D" uid="uid://1tsvmtw4qyo5" path="res://gui/texture/frame_filled.png" id="1_vrj8n"]
+[ext_resource type="Texture2D" uid="uid://6fg8ody1ling" path="res://gui/texture/pin_gray.png" id="2_7s4mq"]
 
 [node name="id" type="Control" unique_id=1270714543]
 layout_mode = 3
@@ -13,7 +12,6 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("1_tjl5p")
 
 [node name="main" type="MarginContainer" parent="." unique_id=368296583]
 layout_mode = 1
@@ -43,7 +41,7 @@ custom_minimum_size = Vector2(1000, 100)
 layout_direction = 1
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("2_ht7ca")
+texture = ExtResource("1_vrj8n")
 patch_margin_left = 10
 patch_margin_top = 10
 patch_margin_right = 10
@@ -84,4 +82,4 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-icon = ExtResource("3_ypulg")
+icon = ExtResource("2_7s4mq")

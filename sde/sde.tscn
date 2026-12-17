@@ -21,6 +21,18 @@ data = PackedVector3Array(2, 0, 2, -2, 0, 2, 2, 0, -2, -2, 0, 2, -2, 0, -2, 2, 0
 [node name="sde" type="Node3D" unique_id=81732425]
 script = ExtResource("1_mls3m")
 
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=123880906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1)
+script = ExtResource("2_wha52")
+
+[node name="XRCamera" type="XRCamera3D" parent="XROrigin3D" unique_id=1937597657]
+
+[node name="hand_left" type="XRController3D" parent="XROrigin3D" unique_id=1055709253]
+tracker = &"left_hand"
+
+[node name="hand_right" type="XRController3D" parent="XROrigin3D" unique_id=312619024]
+tracker = &"right_hand"
+
 [node name="nwk" type="Node" parent="." unique_id=216514400]
 script = ExtResource("2_e1yn1")
 
@@ -42,19 +54,7 @@ script = ExtResource("1_krfcl")
 [node name="user0" parent="users" unique_id=183642884 instance=ExtResource("5_u17ye")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7321767, 0.8857465)
 
-[node name="XROrigin3D" type="XROrigin3D" parent="users/user0" unique_id=123880906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.032176614, 0.11425352)
-script = ExtResource("2_wha52")
-
-[node name="XRCamera" type="XRCamera3D" parent="users/user0/XROrigin3D" unique_id=1937597657]
-
-[node name="hand_left" type="XRController3D" parent="users/user0/XROrigin3D" unique_id=1055709253]
-tracker = &"left_hand"
-
-[node name="hand_right" type="XRController3D" parent="users/user0/XROrigin3D" unique_id=312619024]
-tracker = &"right_hand"
-
-[node name="fixedPanels" type="Node3D" parent="." unique_id=1342185007]
+[node name="panels" type="Node3D" parent="." unique_id=1342185007]
 script = ExtResource("6_u17ye")
 
 [node name="counterLight" type="DirectionalLight3D" parent="." unique_id=935106290]

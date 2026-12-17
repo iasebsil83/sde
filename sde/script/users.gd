@@ -19,6 +19,9 @@ const USER0__CTRL_MODE__MAX    := 4
 @onready var user0_ctrlMode    := USER0__CTRL_MODE__BODY
 @onready var user0_tgtHand:MeshInstance3D
 
+#XR patch <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< XR PATCH
+var XROri:Node3D
+
 #tex: ctrl mode
 const TEX__CTRL_MODE__BODY:Texture2D   = preload("res://gui/texture/helperPanel/tgt_ctrlMode_body.png")
 const TEX__CTRL_MODE__HAND:Texture2D   = preload("res://gui/texture/helperPanel/tgt_ctrlMode_hand.png")
@@ -46,10 +49,18 @@ const TEX__TGT__HANDR:Texture2D = preload("res://gui/texture/helperPanel/tgt_han
 func _ready() -> void:
 	user0_tgtHand = $user0/handR
 
+	#XR patch <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< XR PATCH
+	XROri = get_tree().root.get_node("sde/XROrigin3D")
+	XROri.get_parent().remove_child.call_deferred(XROri)
+
 
 
 #run
 func _process(_delta: float) -> void:
+
+	#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< XR PATCH
+	if not XROri.is_visible_in_tree():
+		$user0.add_child(XROri)
 
 	#user0 input: change ctrl mode
 	if Input.is_action_just_pressed("user0_switchCtrlMode"):
@@ -60,11 +71,11 @@ func _process(_delta: float) -> void:
 
 	#user0 input: change hand
 	if Input.is_action_just_pressed("user0_hand_switchLeft"):
-		print("USER0 switches to left hand")
+		print("[DEBUG] USER0 switches to left hand")
 		user0_tgtHand = $user0/handL
 		$user0/helperPanel/subViewport/GUI/indicators/tgt/hand/icon/tex.texture = TEX__TGT__HANDL
-	if Input.is_action_just_pressed("user0_hand_switchRight"):
-		print("USER0 switches to right hand")
+	elif Input.is_action_just_pressed("user0_hand_switchRight"):
+		print("[DEBUG] USER0 switches to right hand")
 		user0_tgtHand = $user0/handR
 		$user0/helperPanel/subViewport/GUI/indicators/tgt/hand/icon/tex.texture = TEX__TGT__HANDR
 
@@ -87,12 +98,12 @@ func _process(_delta: float) -> void:
 
 		#ray extend
 		USER0__CTRL_MODE__RAY:
-			print("sending ray extension input %f to USER0" % user0_directionY)
+			print("[DEBUG] sending ray extension input %f to USER0" % user0_directionY)
 			if user0_directionY != 0.0: user0_tgtHand.rayExtend = user0_directionY
 
 		#scroll
 		USER0__CTRL_MODE__SCROLL:
-			print("sending scroll input %f to USER0" % user0_directionY)
+			print("[DEBUG] sending scroll input %f to USER0" % user0_directionY)
 			if user0_directionY != 0.0: user0_tgtHand.scroll = user0_directionY
 
 	#user0 input: select & ask menu
