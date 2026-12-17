@@ -102,7 +102,15 @@ func customProcess(user, delta):
 			user.MENU_ID__MAIN:
 				user.menu_switch(user.MENU_ID__NEW_PANEL) #<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< tmp, just for testing now, that's not the right behavior
 			user.MENU_ID__NEW_PANEL:
-				pass
+				var panels:Node3D        = user.panels
+				var newPanel_name:String = panels.addEmpty(
+					global_position - (transform.basis.z * user.MAIN_MENU__SPAWN_DISTANCE),
+					global_rotation
+				)
+				panels.get_node(newPanel_name).setSubScene(
+					panels.SUBSCENES[panels.SUBSCENE__CRAFTYCUBE].instantiate(),
+					false, true
+				)
 
 
 
@@ -121,7 +129,7 @@ func customProcess(user, delta):
 				print("close menu")
 				user.menu_close()
 			user.MENU_ID__NEW_PANEL:
-				pass
+				user.menu_switch(user.MENU_ID__MAIN)
 
 
 

@@ -4,6 +4,10 @@ extends MeshInstance3D
 
 # -------- GBL DCL --------
 
+#3D subscenes
+const SUBSCENE_3D_RESOLUTION__WIDTH  := 1280
+const SUBSCENE_3D_RESOLUTION__HEIGHT := 720
+
 #attr
 @onready var status := "in creation"
 @onready var pinID  := -1 #-1 <=> not pinned to anyone
@@ -19,6 +23,8 @@ extends MeshInstance3D
 func subScene_getSize(subScene:Node) -> Vector2:
 	if subScene is Control:
 		return subScene.size
+	if subScene is Node3D:
+		return Vector2(SUBSCENE_3D_RESOLUTION__WIDTH, SUBSCENE_3D_RESOLUTION__HEIGHT)
 
 	#unknown kind of subScene
 	print("[WARN ] Unknown subscene kind " + str(subScene))
@@ -27,7 +33,7 @@ func subScene_getSize(subScene:Node) -> Vector2:
 func setSubScene(subScene:Node, transparent = true, world3D = false):
 
 	#reset current subViewport
-	var subViewport:SubViewport = get_node("subViewport")
+	var subViewport:SubViewport = get_node_or_null("subViewport")
 	for c in subViewport.get_children(): c.queue_free()
 
 	#attach subScene to it

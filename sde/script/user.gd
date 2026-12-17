@@ -32,9 +32,9 @@ const MENU_ID__NEW_PANEL  :=  1
 @onready var panels
 
 #attr
-@onready var id                    := 0
+@onready var id                    :=  0
 @onready var subScene_panelID      := -1
-@onready var framesSinceLastUpdate := 0
+@onready var framesSinceLastUpdate :=  0
 
 #world / panel / GUI
 const panel_typ := preload("res://sde/script/panel.gd")

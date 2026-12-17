@@ -47,7 +47,7 @@ func addEmpty(gblPos:Vector3, gblRot:Vector3, following:Node3D = null, customNam
 	mat.shading_mode        = BaseMaterial3D.SHADING_MODE_UNSHADED #no light interfering
 	panel.material_override = mat
 
-	#name of created panel
+	#name allow ext nodes to access it
 	return customName
 
 

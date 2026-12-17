@@ -8,8 +8,8 @@ const PORT     := 5005
 const BIND_ADR := "0.0.0.0" #spc adr or "0.0.0.0" (accept all adr)
 
 #cfg: sensor to input ratio
-const FLEX_RAY_EXTEND_RATIO := 0.001
-const SLIDE_SCROLL_RATIO    := 0.001
+const FLEX_RAY_EXTEND_RATIO := 0.01
+const SLIDE_SCROLL_RATIO    := 0.04
 
 #msg dcp
 const MSG__HAND_DIR__MASK    := 0x80
@@ -61,26 +61,29 @@ func _process(_delta: float) -> void:
 		# STEP 2 - TGT CORRESPONDING USER
 
 		#redirect actions to the right user
-		var tgtUser_inst:Node3D = null
-		var tgtUser_id  :       = -1
+		var tgtUser_id := -1
 		for userID in usersAdr.size():
 			if usersAdr[userID] == sender_ip:
 				tgtUser_id   = userID
-				tgtUser_inst = get_tree().root.get_node("sde/users/user%s" % userID)
 				break
 
 		#new user => adding it
 		if tgtUser_id == -1:
-			print("[INFO ] New user connection %")
+			print("[INFO ] New user connection %s" % sender_ip)
+			tgtUser_id = len(usersAdr)
 			usersAdr.append(sender_ip)
+			#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< INSTANTIATE NEW USER HERE
+		var tgtUser_inst:Node3D = get_tree().root.get_node("sde/users/user%s" % tgtUser_id)
+		print("IP %s  tgtUser_id %d - user %s" % [sender_ip, tgtUser_id, tgtUser_inst])
+
 
 
 		# STEP 3 - DECOMPOSE & INTERPRET MSG
 
 		#dcp msg: tgt hand
-		var tgtUser_tgtHand:Node3D = tgtUser_inst.handL
+		var tgtUser_tgtHand:Node3D = tgtUser_inst.get_node("handL")
 		if (msg[0] & MSG__HAND_DIR__MASK) != 0:
-			tgtUser_tgtHand = tgtUser_inst.handR
+			tgtUser_tgtHand = tgtUser_inst.get_node("handR")
 
 		#dcp msg: sensor
 		var sensorID := (msg[0] & MSG__SENSOR_ID__MASK)
