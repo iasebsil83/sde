@@ -8,8 +8,10 @@ const PORT     := 5005
 const BIND_ADR := "0.0.0.0" #spc adr or "0.0.0.0" (accept all adr)
 
 #cfg: sensor to input ratio
-const FLEX_RAY_EXTEND_RATIO := 0.01
-const SLIDE_SCROLL_RATIO    := 0.04
+const FLEX_RAY_EXTEND__RATIO  := 0.02
+const FLEX_RAY_EXTEND__OFFSET := 5.0
+const SLIDE_SCROLL__RATIO     := 0.01
+const SLIDE_SCROLL__OFFSET    := 1.0
 
 #msg dcp
 const MSG__HAND_DIR__MASK    := 0x80
@@ -18,7 +20,7 @@ const MSG__SENSOR_ID__BTN    := 0x60
 const MSG__SENSOR_ID__SLIDE  := 0x40
 const MSG__SENSOR_ID__FLEX   := 0x20
 const MSG__SENSOR_ID__MPU    := 0x00
-const MSG__VAL__MASK         := ~(MSG__HAND_DIR__MASK & MSG__SENSOR_ID__MASK)
+const MSG__VAL__MASK         := 0x1fffffff #should be: ~(MSG__HAND_DIR__MASK & MSG__SENSOR_ID__MASK) << 0x18 but godot compute it as negative number...
 
 #nwk
 var udp                   := PacketPeerUDP.new()
@@ -82,18 +84,18 @@ func _process(_delta: float) -> void:
 
 		#dcp msg: tgt hand
 		var tgtUser_tgtHand:Node3D = tgtUser_inst.get_node("handL")
-		if (msg[0] & MSG__HAND_DIR__MASK) != 0:
+		if (msg[-1] & MSG__HAND_DIR__MASK) != 0:
 			tgtUser_tgtHand = tgtUser_inst.get_node("handR")
 
 		#dcp msg: sensor
-		var sensorID := (msg[0] & MSG__SENSOR_ID__MASK)
+		var sensorID := (msg[-1] & MSG__SENSOR_ID__MASK)
 		match len(msg):
 
 			#128b msg
 			16:
-				print("[DEBUG] Received 32b msg from %s:%d = %02x%02x%02x%02x_%02x%02x%02x%02x_%02x%02x%02x%02x_%02x%02x%02x%02x" % [sender_ip, sender_port,
-					msg[0], msg[1], msg[ 2], msg[ 3],  msg[ 4], msg[ 5], msg[ 6], msg[ 7],
-					msg[8], msg[9], msg[10], msg[11],  msg[12], msg[13], msg[14], msg[15]
+				print("[DEBUG] Received 128b msg from %s:%d = %02x%02x%02x%02x_%02x%02x%02x%02x_%02x%02x%02x%02x_%02x%02x%02x%02x" % [sender_ip, sender_port,
+					msg[15], msg[14], msg[13], msg[12],  msg[11], msg[10], msg[ 9], msg[ 8],
+					msg[ 7], msg[ 6], msg[ 5], msg[ 4],  msg[ 3], msg[ 2], msg[ 1], msg[ 0]
 				])
 				match sensorID:
 
@@ -103,7 +105,7 @@ func _process(_delta: float) -> void:
 
 					#mpu
 					MSG__SENSOR_ID__MPU:
-						var acc := Vector3(
+						var acc := Vector3( #<<<<<<<<<<<<<<<<<<WARNING! ORDER OF BYTES TO BE REVERSED!!!
 							float((msg[2] << 0x08) | msg[3]),
 							float((msg[4] << 0x08) | msg[5]),
 							float((msg[6] << 0x08) | msg[7])
@@ -117,12 +119,12 @@ func _process(_delta: float) -> void:
 
 			#32b msg
 			4:
-				print("[DEBUG] Received 128b msg from %s:%d = %02x%02x%02x%02x" % [sender_ip, sender_port,
-					msg[0], msg[1], msg[2], msg[3]
+				print("[DEBUG] Received 32b msg from %s:%d = %02x %02x %02x %02x" % [sender_ip, sender_port,
+					msg[3], msg[2], msg[1], msg[0]
 				])
 				var val = (
-					(msg[0] << 0x18) | (msg[1] << 0x10) |
-					(msg[2] << 0x08) |  msg[3]
+					(msg[3] << 0x18) | (msg[2] << 0x10) |
+					(msg[1] << 0x08) |  msg[0]
 				) & MSG__VAL__MASK
 				match sensorID:
 
@@ -132,17 +134,19 @@ func _process(_delta: float) -> void:
 
 					#btn
 					MSG__SENSOR_ID__BTN:
-						match msg[3]:
+						match val:
 							1: tgtUser_tgtHand.select  = true #single click
 							2: tgtUser_tgtHand.askMenu = true #double click
 
 					#flex
 					MSG__SENSOR_ID__FLEX:
-						tgtUser_tgtHand.rayExtend = val * FLEX_RAY_EXTEND_RATIO
+						print("FLEX SCALED => %f" % [val * FLEX_RAY_EXTEND__RATIO - FLEX_RAY_EXTEND__OFFSET])
+						tgtUser_tgtHand.rayExtend = val * FLEX_RAY_EXTEND__RATIO - FLEX_RAY_EXTEND__OFFSET
 
 					#slide
 					MSG__SENSOR_ID__SLIDE:
-						tgtUser_tgtHand.scroll = val * SLIDE_SCROLL_RATIO
+						print("SCROLL SCALED => %f" % [val * SLIDE_SCROLL__RATIO - SLIDE_SCROLL__OFFSET])
+						tgtUser_tgtHand.scroll = val * SLIDE_SCROLL__RATIO - SLIDE_SCROLL__OFFSET
 
 			#other msg len
 			_:

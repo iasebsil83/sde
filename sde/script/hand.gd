@@ -13,7 +13,7 @@ const ROTATE_X_MAX := deg_to_rad( 70)
 #cfg: ray
 const RAY__LEN_MIN      :=  1.0
 const RAY__LEN_MAX      := 10.0
-const RAY__EXTEND_RATIO :=  0.2
+const RAY__EXTEND_RATIO :=  0.8 #0.2m
 
 #inputs
 @onready var moveX     := 0.0
@@ -163,10 +163,10 @@ func customProcess(user, delta):
 	if rayExtend != 0.0:
 		var rayLen_cur:float = $ray.length
 		var rayLen_new:float = rayLen_cur - (rayExtend * RAY__EXTEND_RATIO)
-		print("[DEBUG] hand " + str(get_path()) + " extended ray (%f,%f,%f) %f => %f" % [rayLen_cur, rayExtend, RAY__EXTEND_RATIO, $ray.length, rayLen_new])
+		#print("[DEBUG] hand " + str(get_path()) + " extended ray (%f,%f,%f) %f => %f" % [rayLen_cur, rayExtend, RAY__EXTEND_RATIO, $ray.length, rayLen_new])
 		if   rayLen_new < RAY__LEN_MIN: rayLen_new = RAY__LEN_MIN
 		elif rayLen_new > RAY__LEN_MAX: rayLen_new = RAY__LEN_MAX
-		print("[DEBUG] ray len update: %f" % rayLen_new)
+		#print("[DEBUG] ray len update: %f" % rayLen_new)
 		$ray.length = rayLen_new
 		$ray.updateMesh()
 		rayExtend = 0.0

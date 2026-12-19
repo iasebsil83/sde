@@ -56,7 +56,6 @@ func updateMesh():
 #ini
 func _ready() -> void:
 	var path := String(get_path())
-	print(path)
 	if path.ends_with("handR/ray"):
 		mat = MAT_GREEN
 	elif path.ends_with("handL/ray"):
