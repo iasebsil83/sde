@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://gtrthu707bd0" path="res://sde/scene/laser.tscn" id="9_k0hpm"]
 [ext_resource type="Texture2D" uid="uid://dk12b6hmq6uus" path="res://gui/texture/helperPanel/motion_frame.png" id="11_irgyo"]
 [ext_resource type="Texture2D" uid="uid://dt52ha40coklx" path="res://gui/texture/helperPanel/motion_move.png" id="11_ms4lc"]
-[ext_resource type="Material" uid="uid://i762wuapyxqu" path="res://sde/material/transparent.tres" id="11_wlosu"]
+[ext_resource type="Material" uid="uid://i762wuapyxqu" path="res://sde/material/helperPanel.tres" id="11_wlosu"]
 [ext_resource type="Texture2D" uid="uid://bdkiqlgorgtgg" path="res://gui/texture/helperPanel/changeTgt_switchTgt.png" id="11_wwvbf"]
 [ext_resource type="Texture2D" uid="uid://e5dwi8oq751m" path="res://gui/texture/helperPanel/motion_rotate.png" id="12_8ca5l"]
 [ext_resource type="Texture2D" uid="uid://c2o5mvp4bgkg4" path="res://gui/texture/helperPanel/changeTgt_switchHand.png" id="12_c6uce"]

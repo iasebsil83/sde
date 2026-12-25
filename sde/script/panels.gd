@@ -45,6 +45,7 @@ func addEmpty(gblPos:Vector3, gblRot:Vector3, following:Node3D = null, customNam
 	#create custom material (ready to be used with subViewport)
 	var mat                := StandardMaterial3D.new()
 	mat.shading_mode        = BaseMaterial3D.SHADING_MODE_UNSHADED #no light interfering
+	mat.transparency        = BaseMaterial3D.TRANSPARENCY_ALPHA
 	panel.material_override = mat
 
 	#name allow ext nodes to access it

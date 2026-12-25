@@ -35,12 +35,16 @@ script = ExtResource("2_wha52")
 [node name="XRCamera" type="XRCamera3D" parent="XROrigin3D" unique_id=1937597657]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/XRCamera" unique_id=1815349875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49728966, 0, 0)
+visible = false
 mesh = SubResource("PrismMesh_eafvq")
 
 [node name="hand_left" type="XRController3D" parent="XROrigin3D" unique_id=1055709253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7754308, 0, 0)
 tracker = &"/user/hand_tracker/left"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/hand_left" unique_id=500128855]
+visible = false
 material_override = ExtResource("3_jbakr")
 mesh = SubResource("CapsuleMesh_cqdhs")
 

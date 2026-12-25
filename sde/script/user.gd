@@ -11,7 +11,7 @@ const ROTATE_X_MIN := deg_to_rad(-60)
 const ROTATE_X_MAX := deg_to_rad( 60)
 
 #cfg: main menu
-const MAIN_MENU__SPAWN_DISTANCE := 2.9
+const MAIN_MENU__SPAWN_DISTANCE := 2.1
 
 #menus
 const MENU_GUI__MAIN      := preload("res://gui/scene/menu_main.tscn")
@@ -112,6 +112,7 @@ func _ready() -> void:
 	#set helper panel texture
 	var helperPanel_mat := StandardMaterial3D.new()
 	helperPanel_mat.albedo_texture = $helperPanel/subViewport.get_texture()
+	helperPanel_mat.transparency   = BaseMaterial3D.TRANSPARENCY_ALPHA
 	$helperPanel.material_override = helperPanel_mat
 
 
