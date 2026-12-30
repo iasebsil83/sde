@@ -29,6 +29,7 @@ const TEX__TGT_MODE := [
 	TEX__TGT_MODE__HANDL,
 	TEX__TGT_MODE__HANDR,
 ]
+const HELPER_PANEL_TGT_PATH := "helperPanel/subViewport/GUI/indicators/tgt/tgt_cur/icon/tex"
 
 #user instantiation
 const NEW_USER__TEMPLATE      := preload("res://sde/scene/user.tscn")
@@ -123,7 +124,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("user_switchTgtMode"):
 		user_tgtMode += 1
 		if user_tgtMode > USER__TGT_MODE__MAX: user_tgtMode = 0
-		curUser.get_node("helperPanel/subViewport/GUI/indicators/tgt/tgt_cur/icon/tex").texture = TEX__TGT_MODE[user_tgtMode]
+		curUser.get_node(HELPER_PANEL_TGT_PATH).texture = TEX__TGT_MODE[user_tgtMode]
 
 	#directions
 	var user_directionX := Input.get_axis("user_directionX-", "user_directionX+")

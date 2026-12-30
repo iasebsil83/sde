@@ -22,8 +22,9 @@ func switchCurUser(newUserIdx:int) -> Node:
 
 	#case 1: no user available at all
 	if userNbr == 0:
+		if curUserIdx != -1:
+			print("[DEBUG] No user in scene, can't select one for single user compatibility")
 		curUserIdx = -1
-		print("No user in scene, can't select one for single user compatibility")
 		return null
 
 	#case 2: required user idx not in range => fallback to idx 0

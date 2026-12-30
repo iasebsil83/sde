@@ -15,6 +15,9 @@ const RAY__LEN_MIN      :=  1.0
 const RAY__LEN_MAX      := 10.0
 const RAY__EXTEND_RATIO :=  0.8 #0.2m
 
+#cfg: paths
+const MENU_ENTRIES_PATH := "menu/GUI/main/entries"
+
 #inputs
 @onready var moveX     := 0.0
 @onready var moveY     := 0.0
@@ -146,9 +149,9 @@ func customProcess(user, delta):
 			user.MENU_ID__NONE:
 				pass
 			user.MENU_ID__MAIN:
-				maxEntryIdx = user.get_node("menu/GUI/main/entries").get_child_count()-2
+				maxEntryIdx = user.get_node(MENU_ENTRIES_PATH).get_child_count()-2
 			user.MENU_ID__NEW_PANEL:
-				maxEntryIdx = user.get_node("menu/GUI/main/entries").get_child_count()-2
+				maxEntryIdx = user.get_node(MENU_ENTRIES_PATH).get_child_count()-2
 
 		#apply scroll under limitations
 		user.menu_selection += int(scroll)

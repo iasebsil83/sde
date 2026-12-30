@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://cjdrt8na23ov3"]
 
 [ext_resource type="Script" uid="uid://uyryhvrepgjj" path="res://sde/script/users.gd" id="1_krfcl"]
-[ext_resource type="Script" uid="uid://dsyvq0nfjfhul" path="res://compat/script/udp.gd" id="2_e1yn1"]
+[ext_resource type="Script" uid="uid://dsyvq0nfjfhul" path="res://compat/script/udpClient.gd" id="2_e1yn1"]
 [ext_resource type="Script" uid="uid://dc4u4vtly5bpo" path="res://compat/script/xr.gd" id="2_wha52"]
 [ext_resource type="Material" uid="uid://m5plc2hq77nk" path="res://craftycube/material/block/bedrock.tres" id="3_cqdhs"]
 [ext_resource type="Material" uid="uid://qxq863tjs3vp" path="res://craftycube/material/block/grass_side.tres" id="3_jbakr"]
 [ext_resource type="Material" uid="uid://d4iare2kyblcc" path="res://sde/material/ground.tres" id="3_u17ye"]
-[ext_resource type="PackedScene" uid="uid://dh03oproaql60" path="res://sde/scene/user.tscn" id="5_u17ye"]
+[ext_resource type="PackedScene" path="res://addons/mqtt/mqtt.tscn" id="6_248lh"]
 [ext_resource type="Script" uid="uid://bpxrvgl8ikms2" path="res://sde/script/panels.gd" id="6_u17ye"]
 [ext_resource type="Script" uid="uid://caqr1k8echp1q" path="res://compat/script/singleUserSelector.gd" id="7_n1qnj"]
-[ext_resource type="Script" uid="uid://4enmbqb5say4" path="res://compat/script/mqtt.gd" id="9_248lh"]
+[ext_resource type="Script" uid="uid://xf0fmrdgsu8g" path="res://compat/script/mqttClient.gd" id="9_248lh"]
+[ext_resource type="Script" uid="uid://cojpy02shdhax" path="res://compat/script/XROri.gd" id="10_6lw7m"]
 [ext_resource type="Script" uid="uid://p2es3nbq2bb0" path="res://compat/script/kvm.gd" id="10_n1qnj"]
 
 [sub_resource type="Environment" id="Environment_h5kpc"]
@@ -44,9 +45,6 @@ shape = SubResource("ConcavePolygonShape3D_jxj53")
 [node name="users" type="Node" parent="." unique_id=1274169626]
 script = ExtResource("1_krfcl")
 
-[node name="user0" parent="users" unique_id=183642884 instance=ExtResource("5_u17ye")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7321767, 0.8857465)
-
 [node name="panels" type="Node3D" parent="." unique_id=1342185007]
 script = ExtResource("6_u17ye")
 
@@ -58,37 +56,42 @@ transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.
 
 [node name="compat" type="Node" parent="." unique_id=557478442]
 
-[node name="udp" type="Node" parent="compat" unique_id=216514400]
+[node name="udpClient" type="Node" parent="compat" unique_id=216514400]
 script = ExtResource("2_e1yn1")
 
-[node name="mqtt" type="Node" parent="compat" unique_id=101084280]
+[node name="mqttClient" type="Node" parent="compat" unique_id=503333863]
 script = ExtResource("9_248lh")
+
+[node name="MQTT" parent="compat/mqttClient" unique_id=473981700 instance=ExtResource("6_248lh")]
 
 [node name="singleUserSelector" type="Node" parent="compat" unique_id=504260816]
 script = ExtResource("7_n1qnj")
 
-[node name="xr" type="XROrigin3D" parent="compat/singleUserSelector" unique_id=123880906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1)
+[node name="kvm" type="Node" parent="compat/singleUserSelector" unique_id=1545211325]
+script = ExtResource("10_n1qnj")
+
+[node name="xr" type="Node" parent="compat/singleUserSelector" unique_id=388043163]
 script = ExtResource("2_wha52")
 
-[node name="XRCamera" type="XRCamera3D" parent="compat/singleUserSelector/xr" unique_id=1937597657]
+[node name="XROri" type="XROrigin3D" parent="compat/singleUserSelector/xr" unique_id=123880906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1)
+script = ExtResource("10_6lw7m")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="compat/singleUserSelector/xr/XRCamera" unique_id=1815349875]
+[node name="XRCamera" type="XRCamera3D" parent="compat/singleUserSelector/xr/XROri" unique_id=1937597657]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="compat/singleUserSelector/xr/XROri/XRCamera" unique_id=1815349875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49728966, 0, 0)
 visible = false
 mesh = SubResource("PrismMesh_eafvq")
 
-[node name="hand_left" type="XRController3D" parent="compat/singleUserSelector/xr" unique_id=1055709253]
+[node name="hand_left" type="XRController3D" parent="compat/singleUserSelector/xr/XROri" unique_id=1055709253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7754308, 0, 0)
 tracker = &"/user/hand_tracker/left"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="compat/singleUserSelector/xr/hand_left" unique_id=500128855]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="compat/singleUserSelector/xr/XROri/hand_left" unique_id=500128855]
 visible = false
 material_override = ExtResource("3_jbakr")
 mesh = SubResource("CapsuleMesh_cqdhs")
 
-[node name="hand_right" type="XRController3D" parent="compat/singleUserSelector/xr" unique_id=312619024]
+[node name="hand_right" type="XRController3D" parent="compat/singleUserSelector/xr/XROri" unique_id=312619024]
 tracker = &"/user/hand_tracker/right"
-
-[node name="kvm" type="Node" parent="compat/singleUserSelector" unique_id=1545211325]
-script = ExtResource("10_n1qnj")
