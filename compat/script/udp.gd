@@ -8,12 +8,6 @@ extends Node
 const PORT     := 5005
 const BIND_ADR := "0.0.0.0" #spc adr or "0.0.0.0" (accept all adr)
 
-#cfg: sensor to input ratio
-const FLEX_RAY_EXTEND__RATIO  := 0.02
-const FLEX_RAY_EXTEND__OFFSET := 6.5
-const SLIDE_SCROLL__RATIO     := 0.01
-const SLIDE_SCROLL__OFFSET    := 1.0
-
 #msg dcp
 const MSG__HAND_DIR__MASK   := 0x80
 const MSG__SENSOR_ID__MASK  := 0x60
