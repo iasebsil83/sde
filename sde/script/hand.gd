@@ -59,7 +59,7 @@ func _ready() -> void:
 
 	#ini laser
 	$ray.length = RAY__LEN_MIN
-	$ray.updateMesh()
+	$ray.requestMeshUpdate()
 
 
 
@@ -69,12 +69,15 @@ func customProcess(user, delta):
 
 
 	#movements
-	if moveZ != 0.0:
-		position += transform.basis.z * moveZ * MOVE_SPEED * delta
-		moveZ = 0.0
 	if moveX != 0.0:
 		position += transform.basis.x * moveX * MOVE_SPEED * delta
 		moveX = 0.0
+	if moveY != 0.0:
+		position += transform.basis.y * moveY * MOVE_SPEED * delta
+		moveY = 0.0
+	if moveZ != 0.0:
+		position += transform.basis.z * moveZ * MOVE_SPEED * delta
+		moveZ = 0.0
 
 	#rotations
 	if rotateX != 0.0:
@@ -168,7 +171,7 @@ func customProcess(user, delta):
 		elif rayLen_new > RAY__LEN_MAX: rayLen_new = RAY__LEN_MAX
 		#print("[DEBUG] ray len update: %f" % rayLen_new)
 		$ray.length = rayLen_new
-		$ray.updateMesh()
+		$ray.requestMeshUpdate()
 		rayExtend = 0.0
 
 

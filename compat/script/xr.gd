@@ -7,6 +7,9 @@ extends XROrigin3D
 #xr
 @onready var xr_interface: XRInterface
 
+#XR ori to be moved to the right user in scene
+@onready var XROri:Node3D
+
 
 
 
@@ -16,9 +19,15 @@ extends XROrigin3D
 
 #ini
 func _ready():
+
+	#XR is enabled => set main viewport to it
 	xr_interface = XRServer.find_interface("OpenXR")
 	if xr_interface and xr_interface.is_initialized():
 		print("OpenXR initialized successfully")
+		
+		#detach XR ori to be able to attach it to the right user
+		XROri = get_tree().root.get_node("sde/compat/xr")
+		XROri.get_parent().remove_child.call_deferred(XROri)
 
 		#change our main viewport to output to the HMD.
 		var v := get_viewport()
@@ -26,10 +35,19 @@ func _ready():
 		v.transparent_bg = true
 		xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND
 		xr_interface.start_passthrough()
-	else:
-		print("OpenXR not initialized, please check if your headset is connected")
 
+	#XR disabled => ignore
+	else:
+		print("OpenXR not initialized, skipping XR compatibility.")
+
+
+
+#run
 func _process(_delta:float):
+
+	#attach XR ori to the right user
+	if XROri != null:
+		if not XROri.is_visible_in_tree(): $user0.add_child(XROri)
 
 	#get right hand pos
 	var tracker = XRServer.get_tracker("/user/hand_tracker/right")

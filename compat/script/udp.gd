@@ -1,6 +1,7 @@
 extends Node
 
 
+
 # -------- GBL DCL --------
 
 #cfg: nwk
@@ -9,18 +10,18 @@ const BIND_ADR := "0.0.0.0" #spc adr or "0.0.0.0" (accept all adr)
 
 #cfg: sensor to input ratio
 const FLEX_RAY_EXTEND__RATIO  := 0.02
-const FLEX_RAY_EXTEND__OFFSET := 5.0
+const FLEX_RAY_EXTEND__OFFSET := 6.5
 const SLIDE_SCROLL__RATIO     := 0.01
 const SLIDE_SCROLL__OFFSET    := 1.0
 
 #msg dcp
-const MSG__HAND_DIR__MASK    := 0x80
-const MSG__SENSOR_ID__MASK   := 0x60
-const MSG__SENSOR_ID__BTN    := 0x60
-const MSG__SENSOR_ID__SLIDE  := 0x40
-const MSG__SENSOR_ID__FLEX   := 0x20
-const MSG__SENSOR_ID__MPU    := 0x00
-const MSG__VAL__MASK         := 0x1fffffff #should be: ~(MSG__HAND_DIR__MASK & MSG__SENSOR_ID__MASK) << 0x18 but godot compute it as negative number...
+const MSG__HAND_DIR__MASK   := 0x80
+const MSG__SENSOR_ID__MASK  := 0x60
+const MSG__SENSOR_ID__BTN   := 0x60
+const MSG__SENSOR_ID__SLIDE := 0x40
+const MSG__SENSOR_ID__FLEX  := 0x20
+const MSG__SENSOR_ID__MPU   := 0x00
+const MSG__VAL__MASK        := 0x1fffffff #should be: ~(MSG__HAND_DIR__MASK & MSG__SENSOR_ID__MASK) << 0x18 but godot compute it as negative number...
 
 #nwk
 var udp                   := PacketPeerUDP.new()
@@ -66,7 +67,7 @@ func _process(_delta: float) -> void:
 		var tgtUser_id := -1
 		for userID in usersAdr.size():
 			if usersAdr[userID] == sender_ip:
-				tgtUser_id   = userID
+				tgtUser_id = userID
 				break
 
 		#new user => adding it
@@ -75,6 +76,8 @@ func _process(_delta: float) -> void:
 			tgtUser_id = len(usersAdr)
 			usersAdr.append(sender_ip)
 			#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< INSTANTIATE NEW USER HERE
+
+		#tgt the right user
 		var tgtUser_inst:Node3D = get_tree().root.get_node("sde/users/user%s" % tgtUser_id)
 		print("IP %s  tgtUser_id %d - user %s" % [sender_ip, tgtUser_id, tgtUser_inst])
 
@@ -140,21 +143,22 @@ func _process(_delta: float) -> void:
 
 					#flex
 					MSG__SENSOR_ID__FLEX:
-						print("FLEX SCALED => %f" % [val * FLEX_RAY_EXTEND__RATIO - FLEX_RAY_EXTEND__OFFSET])
-						tgtUser_tgtHand.rayExtend = val * FLEX_RAY_EXTEND__RATIO - FLEX_RAY_EXTEND__OFFSET
+						print("FLEX %d => RAY EXTEND %d" % [val, val-1])
+						tgtUser_tgtHand.rayExtend = val-1
 
 					#slide
 					MSG__SENSOR_ID__SLIDE:
-						print("SCROLL SCALED => %f" % [val * SLIDE_SCROLL__RATIO - SLIDE_SCROLL__OFFSET])
-						tgtUser_tgtHand.scroll = val * SLIDE_SCROLL__RATIO - SLIDE_SCROLL__OFFSET
+						print("SLIDE %d => SCROLL %d" % [val, val-1])
+						tgtUser_tgtHand.scroll = val-1
 
 			#other msg len
 			_:
-				var txt = "[WARN ] Unknown message received from user %s:%d {\n  "
-				for i in msg.size():
+				var txt   := "[WARN ] Unknown message received from user %s:%d {\n  "
+				var msgSz := msg.size()
+				for i in msgSz:
 					if (i+1)%4  == 0: txt += "_"
 					if (i+1)%16 == 0: txt += "\n  "
-					txt += "%02x" % msg[i]
+					txt += "%02x" % msg[msgSz-i]
 				print(txt + "\n}")
 
 func _exit_tree() -> void:

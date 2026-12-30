@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1tcvbc1qgqi"
-path="res://.godot/imported/tgt_ctrlMode_scroll.png-2da4ffe4088b9e70d6ffdce1906f0a6d.ctex"
+uid="uid://c2o5mvp4bgkg4"
+path="res://.godot/imported/changeTgt_switchHand.png-270a8f2ff2cc784c5a75354523960f12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://gui/texture/helperPanel/tgt_ctrlMode_scroll.png"
-dest_files=["res://.godot/imported/tgt_ctrlMode_scroll.png-2da4ffe4088b9e70d6ffdce1906f0a6d.ctex"]
+source_file="res://old/changeTgt_switchHand.png"
+dest_files=["res://.godot/imported/changeTgt_switchHand.png-270a8f2ff2cc784c5a75354523960f12.ctex"]
 
 [params]
 

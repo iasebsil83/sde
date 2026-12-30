@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2o5mvp4bgkg4"
-path="res://.godot/imported/changeTgt_switchHand.png-7faf9b45a26ee1b9ba498a29da253c88.ctex"
+uid="uid://p083agdy6no1"
+path="res://.godot/imported/tgt_frame.png-5a02c68e00e3d9355fdbd63416e0baa6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://gui/texture/helperPanel/changeTgt_switchHand.png"
-dest_files=["res://.godot/imported/changeTgt_switchHand.png-7faf9b45a26ee1b9ba498a29da253c88.ctex"]
+source_file="res://old/tgt_frame.png"
+dest_files=["res://.godot/imported/tgt_frame.png-5a02c68e00e3d9355fdbd63416e0baa6.ctex"]
 
 [params]
 

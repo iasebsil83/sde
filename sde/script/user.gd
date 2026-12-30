@@ -23,10 +23,11 @@ const MENU_ID__NEW_PANEL  :=  1
 @onready var menu_selection :=  0
 
 #inputs
+@onready var moveX   := 0.0
+@onready var moveY   := 0.0
+@onready var moveZ   := 0.0
 @onready var rotateX := 0.0
 @onready var rotateY := 0.0
-@onready var moveX   := 0.0
-@onready var moveZ   := 0.0
 
 #acs
 @onready var panels
@@ -121,12 +122,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 
 	#movements
-	if moveZ != 0.0:
-		move(transform.basis.z * moveZ * MOVE_SPEED * delta)
-		moveZ = 0.0
 	if moveX != 0.0:
 		move(transform.basis.x * moveX * MOVE_SPEED * delta)
 		moveX = 0.0
+	if moveY != 0.0:
+		move(transform.basis.y * moveY * MOVE_SPEED * delta) #updward!
+		moveY = 0.0
+	if moveZ != 0.0:
+		move(transform.basis.z * moveZ * MOVE_SPEED * delta)
+		moveZ = 0.0
 
 	#rotations
 	if rotateX != 0.0:
