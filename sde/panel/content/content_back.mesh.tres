@@ -1,0 +1,7 @@
+[gd_resource type="QuadMesh" format=3 uid="uid://d32f6b8hr8axv"]
+
+[ext_resource type="Material" uid="uid://dqkkv6hy506yy" path="res://sde/panel/content/content_back.mat.tres" id="1_o5c3b"]
+
+[resource]
+material = ExtResource("1_o5c3b")
+size = Vector2(4, 2)

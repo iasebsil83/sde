@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dh03oproaql60"]
+
+[ext_resource type="Script" uid="uid://bgxf8bxmda15s" path="res://sde/user/user.gd" id="1_yonja"]
+[ext_resource type="Material" uid="uid://b8kc5ex4hmbfh" path="res://sde/user/head.mat.tres" id="2_ac11c"]
+[ext_resource type="Material" uid="uid://nqp7thv5jt1m" path="res://sde/user/body.mat.tres" id="3_8vfxb"]
+[ext_resource type="Material" uid="uid://dqxufa4yyv77w" path="res://sde/user/arm.mat.tres" id="4_1fx7p"]
+[ext_resource type="Material" uid="uid://cbeuk0gkoxhcg" path="res://sde/user/leg.mat.tres" id="5_e3nfe"]
+[ext_resource type="Material" uid="uid://duvrjkn466ovk" path="res://sde/hand/left.mat.tres" id="6_jr0ri"]
+[ext_resource type="Script" uid="uid://c5vshdw81sot6" path="res://sde/hand/hand.gd" id="7_cwyqk"]
+[ext_resource type="PackedScene" uid="uid://gtrthu707bd0" path="res://sde/laser/laser.tscn" id="8_iaisp"]
+[ext_resource type="Material" uid="uid://mprw44negunu" path="res://sde/hand/right.mat.tres" id="9_beawf"]
+[ext_resource type="AudioStream" uid="uid://3rikjcvd7272" path="res://sde/hand/select.wav" id="10_0e4w8"]
+[ext_resource type="AudioStream" uid="uid://dt28ul1qobss" path="res://sde/hand/menu.wav" id="11_jpehf"]
+[ext_resource type="PackedScene" uid="uid://c32fseyd6cly1" path="res://sde/menu/user_helperPanel.tscn" id="13_phkm4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntbg0"]
+material = ExtResource("2_ac11c")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r31fy"]
+size = Vector3(0.5, 0.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7kyw7"]
+material = ExtResource("4_1fx7p")
+size = Vector3(0.14, 0.7, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4a8qa"]
+material = ExtResource("5_e3nfe")
+size = Vector3(0.15, 0.95, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ms4lc"]
+material = ExtResource("6_jr0ri")
+size = Vector3(0.17, 0.17, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wwvbf"]
+material = ExtResource("9_beawf")
+size = Vector3(0.17, 0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7kyw7"]
+size = Vector2(0.8, 0.5)
+
+[node name="user0" type="Camera3D" unique_id=183642884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.701432, 0)
+script = ExtResource("1_yonja")
+
+[node name="head" type="MeshInstance3D" parent="." unique_id=1071360530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04084313, 0)
+mesh = SubResource("BoxMesh_ntbg0")
+
+[node name="body" type="MeshInstance3D" parent="." unique_id=1604631810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49784315, 0)
+material_override = ExtResource("3_8vfxb")
+mesh = SubResource("BoxMesh_r31fy")
+
+[node name="armL" type="MeshInstance3D" parent="." unique_id=1881799571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, -0.63284314, 0)
+mesh = SubResource("BoxMesh_7kyw7")
+
+[node name="armR" type="MeshInstance3D" parent="." unique_id=1604591096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, -0.63284314, 0)
+mesh = SubResource("BoxMesh_7kyw7")
+
+[node name="legL" type="MeshInstance3D" parent="." unique_id=156294587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1.227843, 0)
+mesh = SubResource("BoxMesh_4a8qa")
+
+[node name="legR" type="MeshInstance3D" parent="." unique_id=1536047301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -1.227843, 0)
+mesh = SubResource("BoxMesh_4a8qa")
+
+[node name="handL" type="MeshInstance3D" parent="." unique_id=1017042005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.341, -0.9768431, 0)
+mesh = SubResource("BoxMesh_ms4lc")
+script = ExtResource("7_cwyqk")
+
+[node name="ray" parent="handL" unique_id=623667943 instance=ExtResource("8_iaisp")]
+
+[node name="handR" type="MeshInstance3D" parent="." unique_id=1174739084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34093428, -0.9770709, 0)
+mesh = SubResource("BoxMesh_wwvbf")
+script = ExtResource("7_cwyqk")
+
+[node name="ray" parent="handR" unique_id=1524245109 instance=ExtResource("8_iaisp")]
+
+[node name="sound" type="Node" parent="." unique_id=1252712741]
+
+[node name="hand_select" type="AudioStreamPlayer3D" parent="sound" unique_id=1441503945]
+stream = ExtResource("10_0e4w8")
+
+[node name="hand_askMenu" type="AudioStreamPlayer3D" parent="sound" unique_id=262924152]
+stream = ExtResource("11_jpehf")
+
+[node name="helperPanel" type="MeshInstance3D" parent="." unique_id=1317814220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, -0.655, -1.2)
+mesh = SubResource("QuadMesh_7kyw7")
+
+[node name="subViewport" type="SubViewport" parent="helperPanel" unique_id=2125266078]
+transparent_bg = true
+size = Vector2i(528, 309)
+
+[node name="GUI" parent="helperPanel/subViewport" unique_id=287604379 instance=ExtResource("13_phkm4")]

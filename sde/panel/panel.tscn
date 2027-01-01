@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d2sxau3t16ml1"]
+
+[ext_resource type="QuadMesh" uid="uid://dm2s2yxmc51j5" path="res://sde/panel/title/title_front.mesh.tres" id="1_om4sn"]
+[ext_resource type="QuadMesh" uid="uid://816hsfm8eooy" path="res://sde/panel/content/content_front.mesh.tres" id="1_r7igp"]
+[ext_resource type="Script" uid="uid://bqugbai2lawqd" path="res://sde/panel/panel.gd" id="2_qduj2"]
+[ext_resource type="Shape3D" uid="uid://b48xn74221bbe" path="res://sde/panel/content/content.col.tres" id="3_2vaij"]
+[ext_resource type="QuadMesh" uid="uid://d32f6b8hr8axv" path="res://sde/panel/content/content_back.mesh.tres" id="3_itov7"]
+[ext_resource type="Shape3D" uid="uid://d2efkwvjvo4tp" path="res://sde/panel/title/title.col.tres" id="3_s62iq"]
+[ext_resource type="PackedScene" uid="uid://e4nvvspe4aco" path="res://sde/panel/title/title.tscn" id="4_om4sn"]
+[ext_resource type="QuadMesh" uid="uid://dxebfyhtey0vv" path="res://sde/panel/title/title_back.mesh.tres" id="7_s62iq"]
+
+[node name="panel" type="Node3D" unique_id=18745094]
+script = ExtResource("2_qduj2")
+
+[node name="title" type="MeshInstance3D" parent="." unique_id=505726453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = ExtResource("1_om4sn")
+
+[node name="Area3D" type="Area3D" parent="title" unique_id=193085782]
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="title/Area3D" unique_id=1955103811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+shape = ExtResource("3_s62iq")
+
+[node name="subViewport" type="SubViewport" parent="title" unique_id=1994964017]
+size = Vector2i(1920, 1080)
+
+[node name="GUI" parent="title/subViewport" unique_id=189792255 instance=ExtResource("4_om4sn")]
+
+[node name="back" type="MeshInstance3D" parent="title" unique_id=552102866]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+mesh = ExtResource("7_s62iq")
+
+[node name="content" type="MeshInstance3D" parent="." unique_id=466113512]
+mesh = ExtResource("1_r7igp")
+script = ExtResource("2_qduj2")
+
+[node name="Area3D" type="Area3D" parent="content" unique_id=1772745842]
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Area3D" unique_id=1500260657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+shape = ExtResource("3_2vaij")
+
+[node name="subViewport" type="SubViewport" parent="content" unique_id=1720241484]
+size = Vector2i(1920, 1080)
+
+[node name="back" type="MeshInstance3D" parent="content" unique_id=109286191]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+mesh = ExtResource("3_itov7")

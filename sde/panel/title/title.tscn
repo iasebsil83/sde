@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://e4nvvspe4aco"]
+
+[ext_resource type="Texture2D" uid="uid://6fg8ody1ling" path="res://sde/menu/pin_gray.png" id="1_fxl56"]
+[ext_resource type="Texture2D" uid="uid://1tsvmtw4qyo5" path="res://sde/generic/frame_filled.png" id="2_7m70q"]
+[ext_resource type="Texture2D" uid="uid://cfdk223450xl3" path="res://sde/menu/red-cross.png" id="3_w36ba"]
+
+[node name="GUI" type="Control" unique_id=189792255]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 150.0
+
+[node name="main" type="MarginContainer" parent="." unique_id=408424889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="title" type="HFlowContainer" parent="main" unique_id=1199194193]
+layout_mode = 2
+alignment = 1
+
+[node name="pined" type="MarginContainer" parent="main/title" unique_id=292727521]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="btn" type="Button" parent="main/title/pined" unique_id=926930519]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+icon = ExtResource("1_fxl56")
+
+[node name="name" type="MarginContainer" parent="main/title" unique_id=172316447]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="bg" type="NinePatchRect" parent="main/title/name" unique_id=1722408938]
+custom_minimum_size = Vector2(900, 100)
+layout_direction = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_7m70q")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="lbl" type="Label" parent="main/title/name/bg" unique_id=2080010982]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -31.5
+offset_right = 65.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14901961, 0.34901962, 0.5137255)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 13
+theme_override_font_sizes/font_size = 45
+text = "New Panel"
+horizontal_alignment = 1
+
+[node name="close" type="MarginContainer" parent="main/title" unique_id=1109083736]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="btn" type="Button" parent="main/title/close" unique_id=288367822]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+icon = ExtResource("3_w36ba")

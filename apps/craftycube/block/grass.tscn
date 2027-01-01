@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://nqtdsymkjh0i"]
+
+[ext_resource type="Material" uid="uid://qxq863tjs3vp" path="res://apps/craftycube/block/grass_side.mat.tres" id="1_c0jfc"]
+[ext_resource type="Material" uid="uid://b82bcotmwr5vc" path="res://apps/craftycube/block/grass_bottom.mat.tres" id="2_1l30a"]
+[ext_resource type="Material" uid="uid://nl2fvdu2atmy" path="res://apps/craftycube/block/grass_top.mat.tres" id="3_bcaxi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u17ye"]
+material = ExtResource("1_c0jfc")
+
+[sub_resource type="QuadMesh" id="QuadMesh_q7ife"]
+material = ExtResource("2_1l30a")
+
+[sub_resource type="QuadMesh" id="QuadMesh_w5qln"]
+material = ExtResource("3_bcaxi")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c0jfc"]
+
+[node name="grass" type="Node3D" unique_id=1867038655]
+
+[node name="front" type="MeshInstance3D" parent="." unique_id=1033211777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="back" type="MeshInstance3D" parent="." unique_id=121417307]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.5)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="left" type="MeshInstance3D" parent="." unique_id=1588366107]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 0)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="right" type="MeshInstance3D" parent="." unique_id=1837903667]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 0, 0)
+mesh = SubResource("QuadMesh_u17ye")
+
+[node name="bottom" type="MeshInstance3D" parent="." unique_id=925406784]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0)
+mesh = SubResource("QuadMesh_q7ife")
+
+[node name="top" type="MeshInstance3D" parent="." unique_id=781958405]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_w5qln")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1502665252]
+shape = SubResource("BoxShape3D_c0jfc")
